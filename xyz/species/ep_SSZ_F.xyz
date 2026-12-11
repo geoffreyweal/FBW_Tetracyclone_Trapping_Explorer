@@ -1,5 +1,5 @@
 71
-Carbene·tetracyclone complex, Z face (S,S,Z IRC end) | M06-2X/def2-TZVP D3(0) CPCM(CH2Cl2) | Eel(M06-2X) = -1542.332303 Eh; G: frequencies pending
+Carbene·tetracyclone complex, Z face (S,S,Z IRC end) | M06-2X/def2-TZVP D3(0) CPCM(CH2Cl2) | Eel(M06-2X) = -1542.332303 Eh; Eel(DLPNO-CCSD(T)) = -1539.589538 Eh; G(M06-2X, 313.15 K, 1 M) = -1541.804510 Eh
 C     -3.64602900    -2.33467900     0.60986300
 C     -4.97005700    -2.16810700     1.39335100
 H     -2.25376200    -1.09755100    -0.48854100

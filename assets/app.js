@@ -153,7 +153,15 @@
   $$("#tabs button").forEach(function (b) { b.addEventListener("click", function () { setTab(b.getAttribute("data-tab")); }); });
 
   // ------------------------------------------------------------------ routes + energy diagram
-  var curRoute = D.routes[0], mode = "G", selState = null;
+  var curRoute = D.routes[0], mode = M.cc_complete ? "Gc" : "G", selState = null;
+  var MODE_AXIS = { Gc: "G, DLPNO-CCSD(T)//M06-2X", G: "G, M06-2X", Ecc: "Eel, DLPNO-CCSD(T)", E: "Eel, M06-2X" };
+  var MODE_NOTE = { Gc: "Composite free energies: Eel(DLPNO-CCSD(T)) + [G − Eel](M06-2X), GoodVibes, 313.15 K, 1 mol/L.",
+                    G: "M06-2X free energies (GoodVibes, 313.15 K, 1 mol/L).",
+                    Ecc: "DLPNO-CCSD(T)/def2-TZVPP electronic energies on the M06-2X structures (no ZPE).",
+                    E: "M06-2X electronic energies (no ZPE)." };
+  $$("#emode button").forEach(function (x) {
+    var on = x.getAttribute("data-mode") === mode; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false");
+  });
   function routeList() {
     var box = $("#routelist");
     box.innerHTML = "<h3>Routes</h3>";
@@ -222,7 +230,7 @@
     s.appendChild(svg("line", { x1: m.l, x2: m.l, y1: m.t - 10, y2: H - m.b, "class": "axis" }));
     s.appendChild(svg("text", { x: 14, y: (m.t + H - m.b) / 2, transform: "rotate(-90 14 " + (m.t + H - m.b) / 2 + ")",
                                 "text-anchor": "middle", "class": "axislab" },
-                      (mode === "G" ? "G (313.15 K, 1 M)" : "Electronic E") + " (kJ/mol)"));
+                      MODE_AXIS[mode] + " (kJ/mol)"));
     s.appendChild(svg("text", { x: W - m.r, y: H - 6, "text-anchor": "end", "class": "axislab" }, "reaction co-ordinate →"));
     // links, bridging over states without a value in this mode
     var links = curRoute.links.map(function (l) { return [l[0], l[1], l[2] || ""]; });
@@ -281,9 +289,8 @@
     el.innerHTML = "";
     el.appendChild(s);
     var missing = ids.filter(function (id) { return val(id) === null; }).map(function (id) { return ST[id].label; });
-    $("#diagramnote").textContent = (missing.length ? "Not shown (no frequencies yet): " + missing.join("; ") + ". " : "") +
-      M.reference + ". " + (mode === "G" ? "M06-2X free energies (GoodVibes, 313.15 K, 1 mol/L)." :
-      "M06-2X electronic energies (no ZPE).") + " Dotted links: a conformational change that has not been computed.";
+    $("#diagramnote").textContent = (missing.length ? "Not shown (no value at this level): " + missing.join("; ") + ". " : "") +
+      M.reference + ". " + MODE_NOTE[mode] + " Dotted links: a conformational change that has not been computed.";
   }
   function selectState(id) {
     selState = id;
@@ -311,7 +318,8 @@
       (sp.imag && sp.imag.length ? "<div>Imaginary frequency</div><div>" + sp.imag.map(function (f) { return f.toFixed(1); }).join(", ") + " cm⁻¹</div>" : "") +
       (kt ? "<div>" + (sp.kind === "ts" ? "Forming/breaking bonds" : "Key distances") + "</div><div class='mono'>" + esc(kt) + "</div>" : "") +
       "<div>Eel (M06-2X)</div><div class='mono'>" + eh(sp.E_Eh) + " Eh</div>" +
-      "<div>G (1 M)</div><div class='mono'>" + (sp.G_Eh === null ? "– (" + esc(statusText(sp)) + ")" : eh(sp.G_Eh) + " Eh") + "</div>" +
+      (sp.Gc_Eh !== null ? "<div>G, DLPNO-CCSD(T) (1 M)</div><div class='mono'>" + eh(sp.Gc_Eh) + " Eh</div>" : "") +
+      "<div>G, M06-2X (1 M)</div><div class='mono'>" + (sp.G_Eh === null ? "– (" + esc(statusText(sp)) + ")" : eh(sp.G_Eh) + " Eh") + "</div>" +
       (sp.Gcorr_Eh !== null ? "<div>G − Eel</div><div class='mono'>" + eh(sp.Gcorr_Eh) + " Eh</div>" : "") +
       (sp.Ecc_Eh !== null ? "<div>Eel (DLPNO-CCSD(T))</div><div class='mono'>" + eh(sp.Ecc_Eh) + " Eh (T1 " + sp.T1 + ")</div>" : "") +
       "<div>Atoms</div><div>" + sp.natoms + "</div>" +
@@ -327,17 +335,20 @@
       ? "<p class='note'>The IRC end point for this state is still waiting for its frequencies, so the structure below " +
         "stands in until they are done.</p>" : "";
     box.innerHTML = "<h2>" + esc(st.label) + pill(st.kind) + "</h2>" +
-      "<div class='kv'><div>G (1 M)</div><div>" + signed(st.G) + (st.G === null ? " (no frequencies yet)" : " kJ/mol") + "</div>" +
-      "<div>G (1 atm)</div><div>" + signed(st.G_atm) + (st.G_atm === null ? "" : " kJ/mol") + "</div>" +
-      "<div>Electronic E</div><div>" + signed(st.E) + " kJ/mol</div></div>" + fb +
+      "<div class='kv'><div>G, DLPNO-CCSD(T) (1 M)</div><div>" + signed(st.Gc) + (st.Gc === null ? "" : " kJ/mol") + "</div>" +
+      "<div>G, DLPNO-CCSD(T) (1 atm)</div><div>" + signed(st.Gc_atm) + (st.Gc_atm === null ? "" : " kJ/mol") + "</div>" +
+      "<div>Eel, DLPNO-CCSD(T)</div><div>" + signed(st.Ecc) + (st.Ecc === null ? "" : " kJ/mol") + "</div>" +
+      "<div>G, M06-2X (1 M)</div><div>" + signed(st.G) + (st.G === null ? " (no frequencies)" : " kJ/mol") + "</div>" +
+      "<div>Eel, M06-2X</div><div>" + signed(st.E) + " kJ/mol</div></div>" + fb +
       st.members.map(function (mid) { return speciesBlock(SP[mid], true); }).join("");
   }
 
   // ------------------------------------------------------------------ structures table
   var selSpecies = null;
   function speciesRow(s) {
-    var stl = s.states.filter(function (k) { return ST[k].G !== null || ST[k].E !== null; }).map(function (k) {
-      return ST[k].short + " (" + signed(ST[k].G !== null ? ST[k].G : ST[k].E) + (ST[k].G === null ? " E" : "") + ")";
+    var stl = s.states.filter(function (k) { return ST[k].Gc !== null || ST[k].G !== null || ST[k].E !== null; }).map(function (k) {
+      var v = ST[k].Gc !== null ? ST[k].Gc : (ST[k].G !== null ? ST[k].G : ST[k].E);
+      return ST[k].short + " (" + signed(v) + (ST[k].Gc === null ? (ST[k].G === null ? " E" : " DFT") : "") + ")";
     }).join("; ");
     return "<tr data-id='" + s.id + "' tabindex='0'" + (s.id === selSpecies ? " class='on'" : "") + ">" +
       "<td>" + esc(s.label) + pill(s.kind) + badge(s) + "<br><small>" + esc(s.source) + "</small></td>" +
@@ -486,25 +497,30 @@
       "add RT ln(Vm/V°) = " + M.ss.toFixed(2) + " kJ/mol to each species' 1 atm value, so bimolecular associations are " +
       M.ss.toFixed(2) + " kJ/mol lower at 1 M than at 1 atm.</li>" +
       "<li><b>Single points:</b> " + esc(M.cc_level) + "; composite G = Eel(DLPNO-CCSD(T)) + [G − Eel](M06-2X) " +
-      "(GoodVibes <code>--spc</code>). <b>" + M.n_cc + " of " + M.n_cc_needed + "</b> structures have their DLPNO-CCSD(T) energy " +
-      "so far, so every relative energy here is an M06-2X value for now." +
-      (ccTxt ? " Check of the pipeline with the four that are done: the composite FBW barrier and alkyne come out at " +
-        ccTxt + " kJ/mol, as in the PDF (41.1 and −44.8)." : "") + "</li>" +
+      "(GoodVibes <code>--spc</code>). " + (M.cc_complete
+        ? "<b>All " + M.n_cc_needed + "</b> structures in the diagrams have their DLPNO-CCSD(T) energy, with T1 diagnostics of " +
+          "0.010–0.018 (below 0.02), so the headline values are DLPNO-CCSD(T)//M06-2X; the M06-2X values are given alongside."
+        : "<b>" + M.n_cc + " of " + M.n_cc_needed + "</b> structures have their DLPNO-CCSD(T) energy so far, so every relative " +
+          "energy here is an M06-2X value for now.") +
+      (ccTxt ? " Check: the FBW barrier and alkyne come out at " + ccTxt + " kJ/mol, as in the PDF (41.1 and −44.8)." : "") +
+      " Each DLPNO-CCSD(T) single point is checked to be on exactly the structure its frequencies come from.</li>" +
       "<li><b>Units:</b> kJ/mol (1 Eh = " + M.eh.toFixed(2) + " kJ/mol), relative to the separated reactants of each step.</li></ul></div>";
 
     // relative energies by reaction
     var rrows = [];
     D.reactions.forEach(function (rx) {
       if (rx.id === "all") return;
-      rrows.push("<tr class='grp'><td colspan='4'>" + esc(rx.label) + "</td></tr>");
+      rrows.push("<tr class='grp'><td colspan='6'>" + esc(rx.label) + "</td></tr>");
       rx.rows.forEach(function (r) {
-        rrows.push("<tr>" + td(esc(r.label) + pill(r.kind)) + td(signed(r.dE), "num") + td(signed(r.dG), "num") +
-          td(signed(r.dG_atm), "num") + "</tr>");
+        rrows.push("<tr>" + td(esc(r.label) + pill(r.kind)) + td(signed(r.dEcc), "num") + td(signed(r.dGc), "num") +
+          td(signed(r.dGc_atm), "num") + td(signed(r.dE), "num") + td(signed(r.dG), "num") + "</tr>");
       });
     });
-    h += "<div class='card'><h2>Relative energies by reaction (kJ/mol, M06-2X, 313.15 K)</h2>" +
-      "<p class='note'>Each row relative to the first row of its reaction (the separated reactants). – means no frequencies yet.</p>" +
-      table(["Structure", "ΔEel", "ΔG (1 M)", "ΔG (1 atm)"], rrows) + "</div>";
+    h += "<div class='card'><h2>Relative energies by reaction (kJ/mol, 313.15 K)</h2>" +
+      "<p class='note'>Each row relative to the first row of its reaction (the separated reactants). DLPNO columns: " +
+      "DLPNO-CCSD(T)/def2-TZVPP//M06-2X/def2-TZVP, with G = Eel(DLPNO-CCSD(T)) + [G − Eel](M06-2X). – means no value at " +
+      "that level (the higher attempt-1 [4+2] TS has no DLPNO-CCSD(T) single point).</p>" +
+      table(["Structure", "ΔEel DLPNO", "ΔG DLPNO (1 M)", "ΔG DLPNO (1 atm)", "ΔEel M06-2X", "ΔG M06-2X (1 M)"], rrows) + "</div>";
 
     // TS table
     var trows = D.ts_table.map(function (t) {
@@ -607,8 +623,10 @@
       "cyclopropanes of the original study.</li>" +
       "<li>The FBW TS connects the [2.2.2] carbene with the [3.2.2] alkyne.</li>" +
       "<li>The lowest [4+2] TS connects the alkyne·tetracyclone complex with <b>a different conformer of the [4+2] adduct</b> " +
-      "from the original study's (the alkyne cage is turned). The CO-extrusion IRC, still running, will show which adduct " +
-      "conformer the CO-extrusion TS starts from.</li></ul>" +
+      "from the original study's (the alkyne cage is turned).</li>" +
+      "<li>The CO-extrusion TS connects <b>the original study's [4+2] adduct</b> (RMSD 0.002 Å) with the decarbonylated " +
+      "product·CO complex. So the lowest [4+2] TS and the CO-extrusion TS meet different adduct conformers; the dotted link " +
+      "in Path 2 marks this conformational change, which has not been computed.</li></ul>" +
       "<h2>Reading the views</h2><ul>" +
       "<li>Dashed orange lines mark the bonds that form or break in each step, labelled with their length.</li>" +
       "<li>Atom numbers are ORCA's, counting from 0 (C15 is the carbene carbon in the trapping steps).</li>" +

@@ -27,78 +27,78 @@ needed, and the page makes no network connections.
   - `goodvibes --temp 313.15 -v 1.0 --imag --check -c 1.0 *.out`
   - `goodvibes --temp 313.15 -v 1.0 --imag --check *.out` (1 atm values)
 - **Single points:** DLPNO-CCSD(T)/def2-TZVPP (def2-TZVPP/C, TightPNO), same CPCM, on the M06-2X geometries. Composite G = Eel(DLPNO-CCSD(T)) + [G − Eel](M06-2X), from GoodVibes `--spc`.
-  4 of the 19 structures in the diagrams have their DLPNO-CCSD(T) energy so far, so
-  **all relative energies below are M06-2X values** for now.
+  Every structure in the diagrams has its DLPNO-CCSD(T) energy (T1 diagnostics 0.010–0.018), so the relative energies
+  below are **DLPNO-CCSD(T)/def2-TZVPP//M06-2X/def2-TZVP** values, with the M06-2X free energies alongside.
 - **Units:** kJ/mol, 1 Eh = 2625.50 kJ/mol, relative to the separated reactants of each step.
 
-## Relative energies by reaction (kJ/mol, M06-2X, 313.15 K)
+## Relative energies by reaction (kJ/mol, DLPNO-CCSD(T)//M06-2X, 313.15 K)
 
 **FBW rearrangement, 6→7 ([2.2.2] carbene → [3.2.2] alkyne)**
 
-| Structure | ΔEel | ΔG (1 M) | ΔG (1 atm) |
-| --- | --- | --- | --- |
-| [2.2.2] carbene | +0.0 | +0.0 | +0.0 |
-| #-FBW-TS | +28.1 | +29.7 | +29.7 |
-| [3.2.2] alkyne | -50.3 | -44.7 | -44.7 |
+| Structure | ΔEel | ΔG (1 M) | ΔG (1 atm) | ΔG (1 M), M06-2X |
+| --- | --- | --- | --- | --- |
+| [2.2.2] carbene | +0.0 | +0.0 | +0.0 | +0.0 |
+| #-FBW-TS | +39.5 | +41.1 | +41.1 | +29.7 |
+| [3.2.2] alkyne | -50.3 | -44.8 | -44.8 | -44.7 |
 
 **[1+2] trapping by tetracyclone, Z face**
 
-| Structure | ΔEel | ΔG (1 M) | ΔG (1 atm) |
-| --- | --- | --- | --- |
-| [2.2.2] carbene + tetracyclone | +0.0 | +0.0 | +0.0 |
-| Carbene·tetracyclone complex (Z) | -38.8 | +13.0 | +21.4 |
-| S,S,Z-#-TSa | -17.8 | +45.4 | +53.9 |
-| S,S,Z-# | -322.1 | -250.6 | -242.1 |
+| Structure | ΔEel | ΔG (1 M) | ΔG (1 atm) | ΔG (1 M), M06-2X |
+| --- | --- | --- | --- | --- |
+| [2.2.2] carbene + tetracyclone | +0.0 | +0.0 | +0.0 | +0.0 |
+| Carbene·tetracyclone complex (Z) | -35.2 | +17.0 | +25.4 | +13.5 |
+| S,S,Z-#-TSa | -23.0 | +40.3 | +48.8 | +45.4 |
+| S,S,Z-# | -313.1 | -241.6 | -233.2 | -250.6 |
 
 **[1+2] trapping by tetracyclone, E face**
 
-| Structure | ΔEel | ΔG (1 M) | ΔG (1 atm) |
-| --- | --- | --- | --- |
-| [2.2.2] carbene + tetracyclone | +0.0 | +0.0 | +0.0 |
-| Carbene·tetracyclone complex (E) | -45.4 | +10.8 | +19.2 |
-| S,S,E-#-TSb | -27.1 | +33.8 | +42.2 |
-| S,S,E-# | -322.4 | -250.0 | -241.5 |
+| Structure | ΔEel | ΔG (1 M) | ΔG (1 atm) | ΔG (1 M), M06-2X |
+| --- | --- | --- | --- | --- |
+| [2.2.2] carbene + tetracyclone | +0.0 | +0.0 | +0.0 | +0.0 |
+| Carbene·tetracyclone complex (E) | -41.5 | +14.7 | +23.1 | +10.8 |
+| S,S,E-#-TSb | -30.2 | +30.6 | +39.1 | +33.8 |
+| S,S,E-# | -312.9 | -240.5 | -232.0 | -250.0 |
 
 **[4+2] trapping of the [3.2.2] alkyne by tetracyclone**
 
-| Structure | ΔEel | ΔG (1 M) | ΔG (1 atm) |
-| --- | --- | --- | --- |
-| [3.2.2] alkyne + tetracyclone | +0.0 | +0.0 | +0.0 |
-| Alkyne·tetracyclone complex | -39.6 | – | – |
-| #-TS [4+2] | -16.2 | +42.1 | +50.5 |
-| [4+2] adduct from the lowest [4+2] TS | -278.4 | – | – |
-| #-TS [4+2], higher conformer | -13.7 | +43.9 | +52.4 |
-| [4+2] adduct | -279.1 | -206.6 | -198.1 |
+| Structure | ΔEel | ΔG (1 M) | ΔG (1 atm) | ΔG (1 M), M06-2X |
+| --- | --- | --- | --- | --- |
+| [3.2.2] alkyne + tetracyclone | +0.0 | +0.0 | +0.0 | +0.0 |
+| Alkyne·tetracyclone complex | -38.7 | +14.5 | +23.0 | +13.7 |
+| #-TS [4+2] | -23.5 | +34.8 | +43.2 | +42.1 |
+| [4+2] adduct from the lowest [4+2] TS | -293.6 | -218.7 | -210.2 | -203.5 |
+| #-TS [4+2], higher conformer | – | – | – | +43.9 |
+| [4+2] adduct | -294.2 | -221.6 | -213.1 | -206.6 |
 
 **CO extrusion from the [4+2] adduct**
 
-| Structure | ΔEel | ΔG (1 M) | ΔG (1 atm) |
-| --- | --- | --- | --- |
-| [4+2] adduct | +0.0 | +0.0 | +0.0 |
-| #-TS CO extrusion | +79.5 | +71.9 | +71.9 |
-| Decarbonylated product·CO complex | -134.7 | – | – |
-| Decarbonylated product + CO | -114.1 | -166.3 | -174.7 |
+| Structure | ΔEel | ΔG (1 M) | ΔG (1 atm) | ΔG (1 M), M06-2X |
+| --- | --- | --- | --- | --- |
+| [4+2] adduct | +0.0 | +0.0 | +0.0 | +0.0 |
+| #-TS CO extrusion | +81.4 | +73.8 | +73.8 | +71.9 |
+| Decarbonylated product·CO complex | -126.0 | -140.8 | -140.8 | -150.3 |
+| Decarbonylated product + CO | -108.4 | -160.6 | -169.1 | -166.3 |
 
 ## Whole surface, relative to [2.2.2] carbene + tetracyclone (the PDF's 0)
 
-| State | ΔEel | ΔG (1 M) | ΔG (1 atm) | Structures used |
-| --- | --- | --- | --- | --- |
-| [2.2.2] carbene + tetracyclone | +0.0 | +0.0 | +0.0 | `carbene` + `tetracyclone` |
-| Carbene·tetracyclone complex (Z) | -38.8 | +13.0 | +21.4 | `complex_Z` |
-| S,S,Z-#-TSa | -17.8 | +45.4 | +53.9 | `TS_SSZ` |
-| S,S,Z-# | -322.1 | -250.6 | -242.1 | `ep_SSZ_B` |
-| Carbene·tetracyclone complex (E) | -45.4 | +10.8 | +19.2 | `ep_SSE_B` |
-| S,S,E-#-TSb | -27.1 | +33.8 | +42.2 | `TS_SSE` |
-| S,S,E-# | -322.4 | -250.0 | -241.5 | `ep_SSE_F` |
-| #-FBW-TS + tetracyclone | +28.1 | +29.7 | +29.7 | `TS_FBW` + `tetracyclone` |
-| [3.2.2] alkyne + tetracyclone | -50.3 | -44.7 | -44.7 | `alkyne` + `tetracyclone` |
-| Alkyne·tetracyclone complex | -89.8 | – | – | `ep_DA_B` |
-| #-TS [4+2] | -66.5 | -2.7 | +5.8 | `TS_DA` |
-| [4+2] adduct from the lowest [4+2] TS | -328.7 | – | – | `ep_DA_F` |
-| [4+2] adduct | -329.4 | -251.3 | -242.8 | `adduct` |
-| #-TS CO extrusion | -250.0 | -179.4 | -171.0 | `TS_CO` |
-| Decarbonylated product·CO complex | -464.1 | – | – | `complex_prodCO` |
-| Decarbonylated product + CO | -443.5 | -417.6 | -417.6 | `product` + `CO` |
+| State | ΔEel | ΔG (1 M) | ΔG (1 atm) | ΔG (1 M), M06-2X | Structures used |
+| --- | --- | --- | --- | --- | --- |
+| [2.2.2] carbene + tetracyclone | +0.0 | +0.0 | +0.0 | +0.0 | `carbene` + `tetracyclone` |
+| Carbene·tetracyclone complex (Z) | -35.2 | +17.0 | +25.4 | +13.5 | `ep_SSZ_F` |
+| S,S,Z-#-TSa | -23.0 | +40.3 | +48.8 | +45.4 | `TS_SSZ` |
+| S,S,Z-# | -313.1 | -241.6 | -233.2 | -250.6 | `ep_SSZ_B` |
+| Carbene·tetracyclone complex (E) | -41.5 | +14.7 | +23.1 | +10.8 | `ep_SSE_B` |
+| S,S,E-#-TSb | -30.2 | +30.6 | +39.1 | +33.8 | `TS_SSE` |
+| S,S,E-# | -312.9 | -240.5 | -232.0 | -250.0 | `ep_SSE_F` |
+| #-FBW-TS + tetracyclone | +39.5 | +41.1 | +41.1 | +29.7 | `TS_FBW` + `tetracyclone` |
+| [3.2.2] alkyne + tetracyclone | -50.3 | -44.8 | -44.8 | -44.7 | `alkyne` + `tetracyclone` |
+| Alkyne·tetracyclone complex | -89.0 | -30.3 | -21.8 | -31.0 | `ep_DA_B` |
+| #-TS [4+2] | -73.8 | -10.0 | -1.5 | -2.7 | `TS_DA` |
+| [4+2] adduct from the lowest [4+2] TS | -343.9 | -263.4 | -255.0 | -248.2 | `ep_DA_F` |
+| [4+2] adduct | -344.5 | -266.4 | -257.9 | -251.3 | `ep_CO_B` |
+| #-TS CO extrusion | -263.1 | -192.6 | -184.1 | -179.4 | `TS_CO` |
+| Decarbonylated product·CO complex | -470.5 | -407.2 | -398.8 | -401.6 | `ep_CO_F` |
+| Decarbonylated product + CO | -452.9 | -427.0 | -427.0 | -417.6 | `product` + `CO` |
 
 – means no frequencies yet. An IRC end point is used as soon as its frequencies are done; until then the earlier
 structure (or the end point's electronic energy alone) stands in.
@@ -121,56 +121,53 @@ Additions: the two C···C distances between the reacting fragments. CO extrusi
 
 | IRC | Direction | End point | State | Nimag | Compared with |
 | --- | --- | --- | --- | --- | --- |
-| IRC: S,S,Z [1+2] | forward | Carbene·tetracyclone complex, Z face (S,S,Z IRC end) | freq |  | same as `complex_Z` (RMSD 0.233 Å, ΔE +0.10 kJ/mol) |
+| IRC: S,S,Z [1+2] | forward | Carbene·tetracyclone complex, Z face (S,S,Z IRC end) | complete | 0 | same as `complex_Z` (RMSD 0.233 Å, ΔE +0.10 kJ/mol, ΔG +0.50) |
 | IRC: S,S,Z [1+2] | backward | S,S,Z-# (S,S,Z IRC end) | complete | 0 | same as `SSZ` (RMSD 0.127 Å, ΔE -0.02 kJ/mol, ΔG +1.24) |
 | IRC: S,S,E [1+2] | forward | S,S,E-# (S,S,E IRC end) | complete | 0 | same as `SSE` (RMSD 0.010 Å, ΔE -0.04 kJ/mol, ΔG +0.24) |
 | IRC: S,S,E [1+2] | backward | Carbene·tetracyclone complex, E face (S,S,E IRC end) | complete | 0 | same as `complex_E` (RMSD 0.083 Å, ΔE +0.09 kJ/mol, ΔG +0.48) |
 | IRC: FBW rearrangement | forward | [2.2.2] carbene (FBW IRC end) | complete | 0 | same as `carbene` (RMSD 0.001 Å, ΔE -0.00 kJ/mol, ΔG +0.01) |
 | IRC: FBW rearrangement | backward | [3.2.2] alkyne (FBW IRC end) | complete | 0 | same as `alkyne` (distance RMS (atom order differs) 0.013 Å, ΔE -0.17 kJ/mol, ΔG -0.41) |
-| IRC: [4+2] (lowest TS) | forward | [4+2] adduct from the lowest [4+2] TS ([4+2] IRC end) | freq |  | differs from `adduct` (RMSD 0.677 Å, ΔE +0.71 kJ/mol) |
-| IRC: [4+2] (lowest TS) | backward | Alkyne·tetracyclone complex ([4+2] IRC end) | freq |  | same as `complex_alkyne` (RMSD 0.003 Å, ΔE -0.00 kJ/mol) |
-| IRC: CO extrusion | forward | – | not started |  | – |
-| IRC: CO extrusion | backward | – | not started |  | – |
+| IRC: [4+2] (lowest TS) | forward | [4+2] adduct from the lowest [4+2] TS ([4+2] IRC end) | complete | 0 | differs from `adduct` (RMSD 0.677 Å, ΔE +0.71 kJ/mol, ΔG +3.09) |
+| IRC: [4+2] (lowest TS) | backward | Alkyne·tetracyclone complex ([4+2] IRC end) | complete | 0 | same as `complex_alkyne` (RMSD 0.003 Å, ΔE -0.00 kJ/mol) |
+| IRC: CO extrusion | forward | Decarbonylated product·CO complex (CO-extrusion IRC end) | complete | 0 | differs from `complex_prodCO` (RMSD 0.070 Å, ΔE -0.85 kJ/mol) |
+| IRC: CO extrusion | backward | [4+2] adduct (CO-extrusion IRC end) | complete | 0 | same as `adduct` (RMSD 0.002 Å, ΔE -0.02 kJ/mol, ΔG -0.01) |
 
 ## Still to come
 
-- Carbene·tetracyclone complex, Z face (S,S,Z IRC end): optimised; frequencies still running
-- [4+2] adduct from the lowest [4+2] TS ([4+2] IRC end): optimised; frequencies still running
-- Alkyne·tetracyclone complex ([4+2] IRC end): optimised; frequencies still running
-- IRC: CO extrusion: the IRC is still running; Opt + Freq of its two ends follow
-- No free energy yet (electronic energy only) for: Alkyne·tetracyclone complex; [4+2] adduct from the lowest [4+2] TS; Decarbonylated product·CO complex
-- DLPNO-CCSD(T) single points: 4 of the 19 structures in the diagrams are done; relative energies stay at the M06-2X level until all are
+- Nothing outstanding: every calculation has finished.
 
 ## Absolute energies (Eh)
 
-| Structure | Type | Nimag | Eel M06-2X | G − Eel | G (M06-2X, 1 M) | Eel DLPNO-CCSD(T) | T1 | File |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [2.2.2] carbene | minimum | 0 | -350.022495 | 0.156505 | -349.865990 | -349.410160 | 0.012 | `xyz/species/carbene.xyz` |
-| Tetracyclone (trapping reagent) | minimum | 0 | -1192.295058 | 0.351403 | -1191.943655 | -1190.165957 | 0.011 | `xyz/species/tetracyclone.xyz` |
-| Carbene·tetracyclone complex, Z face | complex | 0 | -1542.332343 | 0.527642 | -1541.804701 | – |  | `xyz/species/complex_Z.xyz` |
-| S,S,Z-#-TSa ([1+2], Z face) | ts | 1 | -1542.324348 | 0.532009 | -1541.792339 | – |  | `xyz/species/TS_SSZ.xyz` |
-| S,S,Z-# ([1+2] adduct) | minimum | 0 | -1542.440208 | 0.534664 | -1541.905544 | – |  | `xyz/species/SSZ.xyz` |
-| Carbene·tetracyclone complex, E face | complex | 0 | -1542.334880 | 0.529167 | -1541.805714 | – |  | `xyz/species/complex_E.xyz` |
-| S,S,E-#-TSb ([1+2], E face) | ts | 1 | -1542.327858 | 0.531072 | -1541.796786 | – |  | `xyz/species/TS_SSE.xyz` |
-| S,S,E-# ([1+2] adduct) | minimum | 0 | -1542.440333 | 0.535388 | -1541.904945 | – |  | `xyz/species/SSE.xyz` |
-| #-FBW-TS (FBW rearrangement) | ts | 1 | -350.011791 | 0.157109 | -349.854682 | -349.395114 | 0.011 | `xyz/species/TS_FBW.xyz` |
-| [3.2.2] alkyne | minimum | 0 | -350.041641 | 0.158612 | -349.883029 | -349.429325 | 0.011 | `xyz/species/alkyne.xyz` |
-| Alkyne·tetracyclone complex (attempt 3) | complex |  | -1542.351766 | – | – | – |  | `xyz/species/complex_alkyne.xyz` |
-| #-TS [4+2] (Diels–Alder) | ts | 1 | -1542.342879 | 0.532213 | -1541.810666 | – |  | `xyz/species/TS_DA.xyz` |
-| #-TS [4+2], higher conformer (attempt 1) | ts | 1 | -1542.341926 | 0.531961 | -1541.809965 | – |  | `xyz/species/TS_DA_a1.xyz` |
-| [4+2] adduct | minimum | 0 | -1542.443021 | 0.537663 | -1541.905358 | – |  | `xyz/species/adduct.xyz` |
-| #-TS CO extrusion | ts | 1 | -1542.412761 | 0.534780 | -1541.877981 | – |  | `xyz/species/TS_CO.xyz` |
-| Decarbonylated product·CO complex (attempt 3) | complex |  | -1542.494313 | – | – | – |  | `xyz/species/complex_prodCO.xyz` |
-| Decarbonylated product | minimum | 0 | -1429.163521 | 0.529643 | -1428.633878 | – |  | `xyz/species/product.xyz` |
-| Carbon monoxide | minimum | 0 | -113.322954 | -0.011853 | -113.334808 | – |  | `xyz/species/CO.xyz` |
-| Carbene·tetracyclone complex, Z face (S,S,Z IRC end) | complex |  | -1542.332303 | – | – | – |  | `xyz/species/ep_SSZ_F.xyz` |
-| S,S,Z-# (S,S,Z IRC end) | minimum | 0 | -1542.440214 | 0.535141 | -1541.905074 | – |  | `xyz/species/ep_SSZ_B.xyz` |
-| S,S,E-# (S,S,E IRC end) | minimum | 0 | -1542.440347 | 0.535494 | -1541.904853 | – |  | `xyz/species/ep_SSE_F.xyz` |
-| Carbene·tetracyclone complex, E face (S,S,E IRC end) | complex | 0 | -1542.334848 | 0.529317 | -1541.805531 | – |  | `xyz/species/ep_SSE_B.xyz` |
-| [2.2.2] carbene (FBW IRC end) | minimum | 0 | -350.022495 | 0.156509 | -349.865987 | – |  | `xyz/species/ep_FBW_F.xyz` |
-| [3.2.2] alkyne (FBW IRC end) | minimum | 0 | -350.041706 | 0.158520 | -349.883186 | – |  | `xyz/species/ep_FBW_B.xyz` |
-| [4+2] adduct from the lowest [4+2] TS ([4+2] IRC end) | minimum |  | -1542.442750 | – | – | – |  | `xyz/species/ep_DA_F.xyz` |
-| Alkyne·tetracyclone complex ([4+2] IRC end) | complex |  | -1542.351767 | – | – | – |  | `xyz/species/ep_DA_B.xyz` |
+| Structure | Type | Nimag | Eel M06-2X | G − Eel | G (M06-2X, 1 M) | Eel DLPNO-CCSD(T) | T1 | G (composite, 1 M) | File |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [2.2.2] carbene | minimum | 0 | -350.022495 | 0.156505 | -349.865990 | -349.410160 | 0.012 | -349.253655 | `xyz/species/carbene.xyz` |
+| Tetracyclone (trapping reagent) | minimum | 0 | -1192.295058 | 0.351403 | -1191.943655 | -1190.165957 | 0.011 | -1189.814554 | `xyz/species/tetracyclone.xyz` |
+| Carbene·tetracyclone complex, Z face | complex | 0 | -1542.332343 | 0.527642 | -1541.804701 | – |  | – | `xyz/species/complex_Z.xyz` |
+| S,S,Z-#-TSa ([1+2], Z face) | ts | 1 | -1542.324348 | 0.532009 | -1541.792339 | -1539.584870 | 0.012 | -1539.052861 | `xyz/species/TS_SSZ.xyz` |
+| S,S,Z-# ([1+2] adduct) | minimum | 0 | -1542.440208 | 0.534664 | -1541.905544 | – |  | – | `xyz/species/SSZ.xyz` |
+| Carbene·tetracyclone complex, E face | complex | 0 | -1542.334880 | 0.529167 | -1541.805714 | – |  | – | `xyz/species/complex_E.xyz` |
+| S,S,E-#-TSb ([1+2], E face) | ts | 1 | -1542.327858 | 0.531072 | -1541.796786 | -1539.587619 | 0.012 | -1539.056547 | `xyz/species/TS_SSE.xyz` |
+| S,S,E-# ([1+2] adduct) | minimum | 0 | -1542.440333 | 0.535388 | -1541.904945 | – |  | – | `xyz/species/SSE.xyz` |
+| #-FBW-TS (FBW rearrangement) | ts | 1 | -350.011791 | 0.157109 | -349.854682 | -349.395114 | 0.011 | -349.238005 | `xyz/species/TS_FBW.xyz` |
+| [3.2.2] alkyne | minimum | 0 | -350.041641 | 0.158612 | -349.883029 | -349.429325 | 0.011 | -349.270713 | `xyz/species/alkyne.xyz` |
+| Alkyne·tetracyclone complex (attempt 3) | complex |  | -1542.351766 | – | – | – |  | – | `xyz/species/complex_alkyne.xyz` |
+| #-TS [4+2] (Diels–Alder) | ts | 1 | -1542.342879 | 0.532213 | -1541.810666 | -1539.604224 | 0.011 | -1539.072011 | `xyz/species/TS_DA.xyz` |
+| #-TS [4+2], higher conformer (attempt 1) | ts | 1 | -1542.341926 | 0.531961 | -1541.809965 | – |  | – | `xyz/species/TS_DA_a1.xyz` |
+| [4+2] adduct | minimum | 0 | -1542.443021 | 0.537663 | -1541.905358 | – |  | – | `xyz/species/adduct.xyz` |
+| #-TS CO extrusion | ts | 1 | -1542.412761 | 0.534780 | -1541.877981 | -1539.676334 | 0.011 | -1539.141553 | `xyz/species/TS_CO.xyz` |
+| Decarbonylated product·CO complex (attempt 3) | complex |  | -1542.494313 | – | – | – |  | – | `xyz/species/complex_prodCO.xyz` |
+| Decarbonylated product | minimum | 0 | -1429.163521 | 0.529643 | -1428.633878 | -1426.590057 | 0.01 | -1426.060414 | `xyz/species/product.xyz` |
+| Carbon monoxide | minimum | 0 | -113.322954 | -0.011853 | -113.334808 | -113.158564 | 0.018 | -113.170417 | `xyz/species/CO.xyz` |
+| Carbene·tetracyclone complex, Z face (S,S,Z IRC end) | complex | 0 | -1542.332303 | 0.527794 | -1541.804510 | -1539.589538 | 0.011 | -1539.061744 | `xyz/species/ep_SSZ_F.xyz` |
+| S,S,Z-# (S,S,Z IRC end) | minimum | 0 | -1542.440214 | 0.535141 | -1541.905074 | -1539.695369 | 0.011 | -1539.160229 | `xyz/species/ep_SSZ_B.xyz` |
+| S,S,E-# (S,S,E IRC end) | minimum | 0 | -1542.440347 | 0.535494 | -1541.904853 | -1539.695296 | 0.011 | -1539.159802 | `xyz/species/ep_SSE_F.xyz` |
+| Carbene·tetracyclone complex, E face (S,S,E IRC end) | complex | 0 | -1542.334848 | 0.529317 | -1541.805531 | -1539.591938 | 0.011 | -1539.062621 | `xyz/species/ep_SSE_B.xyz` |
+| [2.2.2] carbene (FBW IRC end) | minimum | 0 | -350.022495 | 0.156509 | -349.865987 | -349.410160 | 0.012 | -349.253652 | `xyz/species/ep_FBW_F.xyz` |
+| [3.2.2] alkyne (FBW IRC end) | minimum | 0 | -350.041706 | 0.158520 | -349.883186 | -349.429268 | 0.011 | -349.270748 | `xyz/species/ep_FBW_B.xyz` |
+| [4+2] adduct from the lowest [4+2] TS ([4+2] IRC end) | minimum | 0 | -1542.442750 | 0.538569 | -1541.904181 | -1539.707119 | 0.011 | -1539.168551 | `xyz/species/ep_DA_F.xyz` |
+| Alkyne·tetracyclone complex ([4+2] IRC end) | complex | 0 | -1542.351767 | 0.530299 | -1541.821468 | -1539.610033 | 0.011 | -1539.079734 | `xyz/species/ep_DA_B.xyz` |
+| Decarbonylated product·CO complex (CO-extrusion IRC end) | complex | 0 | -1542.494635 | 0.532030 | -1541.962605 | -1539.755334 | 0.01 | -1539.223304 | `xyz/species/ep_CO_F.xyz` |
+| [4+2] adduct (CO-extrusion IRC end) | minimum | 0 | -1542.443030 | 0.537668 | -1541.905362 | -1539.707327 | 0.011 | -1539.169659 | `xyz/species/ep_CO_B.xyz` |
 
 ## Files
 
@@ -192,4 +189,4 @@ python3 tools/collect.py --root HOST:/path/to/project   # only to fetch new resu
 python3 tools/build_site.py
 ```
 
-Built 2026-11-18.
+Built 2026-12-12.

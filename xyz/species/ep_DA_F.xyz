@@ -1,5 +1,5 @@
 71
-[4+2] adduct from the lowest [4+2] TS ([4+2] IRC end) | M06-2X/def2-TZVP D3(0) CPCM(CH2Cl2) | Eel(M06-2X) = -1542.442750 Eh; G: frequencies pending
+[4+2] adduct from the lowest [4+2] TS ([4+2] IRC end) | M06-2X/def2-TZVP D3(0) CPCM(CH2Cl2) | Eel(M06-2X) = -1542.442750 Eh; Eel(DLPNO-CCSD(T)) = -1539.707119 Eh; G(M06-2X, 313.15 K, 1 M) = -1541.904181 Eh
 C     -3.36371300     2.43387800     1.93135500
 C     -3.33066400     1.85451400     0.50417200
 H     -3.90637100    -1.37085000     1.61660400

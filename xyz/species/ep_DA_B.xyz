@@ -1,5 +1,5 @@
 71
-Alkyne·tetracyclone complex ([4+2] IRC end) | M06-2X/def2-TZVP D3(0) CPCM(CH2Cl2) | Eel(M06-2X) = -1542.351767 Eh; G: frequencies pending
+Alkyne·tetracyclone complex ([4+2] IRC end) | M06-2X/def2-TZVP D3(0) CPCM(CH2Cl2) | Eel(M06-2X) = -1542.351767 Eh; Eel(DLPNO-CCSD(T)) = -1539.610033 Eh; G(M06-2X, 313.15 K, 1 M) = -1541.821468 Eh
 C     -3.62998600     2.43388000     2.64100800
 C     -4.22920700     2.19649300     1.22631700
 H     -3.15793100    -1.04065600     0.82293500

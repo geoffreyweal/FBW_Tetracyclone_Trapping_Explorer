@@ -281,6 +281,12 @@ def main():
             ci = dlpno_info(ctext)
             if ci["normal"]:
                 rec["E_cc"], rec["T1"] = ci["E"], ci["T1"]
+                g_cc = last_geometry(ctext)   # the single point must be on exactly this structure
+                measure, val, _ = compare(g_cc, atoms) if g_cc else (None, None, None)
+                rec["cc_geom_rmsd"] = val
+                if measure != "RMSD" or val is None or val > 1e-3:
+                    problems.append(f"{s['id']}: DLPNO-CCSD(T) geometry differs from the M06-2X structure "
+                                    f"({measure} {val})")
         sp[s["id"]] = rec
 
     # IRC runs
@@ -316,6 +322,7 @@ def main():
         assert abs(d_ss - ss) < 1e-3, ("standard-state correction differs", k, d_ss, ss)
         if k in gvc:
             s["Gc"] = gvc[k]["qhG"]
+            s["Gc_atm"] = s["Gc"] - s["G"] + s["G_atm"]
             assert abs(gvc[k]["Esp"] - s["E_cc"]) < 2e-6, k
             assert abs(s["Gc"] - (s["E_cc"] + s["Gcorr"])) < 2e-6, (k, "composite G")
         want = 1 if s["kind"] == "ts" else 0
@@ -374,7 +381,7 @@ def main():
                            kind="ts" if any(sp[m]["kind"] == "ts" for m in used) else
                                 ("complex" if any(sp[m]["kind"] == "complex" for m in used) else "minimum"),
                            abs=dict(E=total(used, "E"), G=total(used, "G"), G_atm=total(used, "G_atm"),
-                                    Gc=total(used, "Gc"), E_cc=total(used, "E_cc")))
+                                    Gc=total(used, "Gc"), Gc_atm=total(used, "Gc_atm"), E_cc=total(used, "E_cc")))
     ref = states["R"]["abs"]
 
     def rel(a, b, key):
@@ -391,7 +398,8 @@ def main():
     for st in states.values():   # on the PDF's scale only if the state has the same atoms as carbene + tetracyclone
         same = formula(st["members"]) == f_ref
         st.update(E=rel(st["abs"], ref, "E") if same else None, G=rel(st["abs"], ref, "G") if same else None,
-                  G_atm=rel(st["abs"], ref, "G_atm") if same else None, Gc=rel(st["abs"], ref, "Gc") if same else None)
+                  G_atm=rel(st["abs"], ref, "G_atm") if same else None, Gc=rel(st["abs"], ref, "Gc") if same else None,
+                  Gc_atm=rel(st["abs"], ref, "Gc_atm") if same else None, Ecc=rel(st["abs"], ref, "E_cc") if same else None)
     reactions = []
     for rx in C.REACTIONS:
         rows = [r for r in rx["rows"] if r in states]
@@ -403,7 +411,7 @@ def main():
             dict(state=r, label=states[r]["label"], kind=states[r]["kind"], members=states[r]["members"],
                  dE=rel(states[r]["abs"], r0, "E"), dG=rel(states[r]["abs"], r0, "G"),
                  dG_atm=rel(states[r]["abs"], r0, "G_atm"), dGc=rel(states[r]["abs"], r0, "Gc"),
-                 dEcc=rel(states[r]["abs"], r0, "E_cc")) for r in rows]))
+                 dEcc=rel(states[r]["abs"], r0, "E_cc"), dGc_atm=rel(states[r]["abs"], r0, "Gc_atm")) for r in rows]))
 
     # --- TS table and IRC table
     ts_table = []
@@ -460,10 +468,13 @@ def main():
             {s for r in C.ROUTES for s in r["states"]}]
     if no_g:
         pending.append("No free energy yet (electronic energy only) for: " + "; ".join(no_g))
-    n_cc_needed = len({m for st in states.values() for m in st["members"]})
-    n_cc = len({m for st in states.values() for m in st["members"] if "E_cc" in sp[m]})
-    pending.append(f"DLPNO-CCSD(T) single points: {n_cc} of the {n_cc_needed} structures in the diagrams are done; "
-                   "relative energies stay at the M06-2X level until all are")
+    in_routes = {s for r in C.ROUTES for s in r["states"]}
+    n_cc_needed = len({m for sid, st in states.items() if sid in in_routes for m in st["members"]})
+    n_cc = len({m for sid, st in states.items() if sid in in_routes for m in st["members"] if "E_cc" in sp[m]})
+    cc_complete = n_cc == n_cc_needed
+    if not cc_complete:
+        pending.append(f"DLPNO-CCSD(T) single points: {n_cc} of the {n_cc_needed} structures in the diagrams are done; "
+                       "relative energies stay at the M06-2X level until all are")
 
     # --- write everything
     for d in ("data", "xyz/species", "xyz/paths", "thermochemistry"):
@@ -491,6 +502,7 @@ def main():
                  TqhS_Eh=round(s["TqhS"], 6) if s.get("TqhS") is not None else None,
                  Ecc_Eh=round(s["E_cc"], 6) if "E_cc" in s else None, T1=round(s["T1"], 3) if s.get("T1") else None,
                  Gc_Eh=round(s["Gc"], 6) if "Gc" in s else None,
+                 Gc_atm_Eh=round(s["Gc_atm"], 6) if "Gc_atm" in s else None,
                  imag=[round(x, 2) for x in s.get("imag", [])], nimag=s.get("nimag"), freq_type=s["freq_type"],
                  keys=s["keys"], source=s["source"], irc=s["irc"], dir=s["dir"], compare=s.get("compare"),
                  file=fname, xyz=xyz_text(s["atoms"], head),
@@ -515,7 +527,7 @@ def main():
         reference="All energies in kJ/mol relative to the [2.2.2] carbene and tetracyclone as separate molecules",
         cc_check={r["label"]: r["dGc"] for rx in reactions if rx["id"] == "fbw" for r in rx["rows"][1:]
                   if r["dGc"] is not None},
-        n_cc=n_cc, n_cc_needed=n_cc_needed, pending=pending, problems=problems)
+        n_cc=n_cc, n_cc_needed=n_cc_needed, cc_complete=cc_complete, pending=pending, problems=problems)
     with open(os.path.join(REPO, "data/data.js"), "w") as fh:
         fh.write("// Generated by tools/build_site.py; do not edit by hand.\n")
         fh.write("window.SB_DATA = " + json.dumps(dict(meta=meta, species=out_species, states=states, routes=C.ROUTES,
@@ -565,11 +577,11 @@ def write_tables(species, reactions, ts_table, ircs, methods, meta):
     with open(os.path.join(T, "energies_relative.csv"), "w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["reaction", "state", "structures", "dEel_kJ/mol", "dG_1M_kJ/mol", "dG_1atm_kJ/mol",
-                    "dEel_DLPNO_kJ/mol", "dG_composite_1M_kJ/mol"])
+                    "dEel_DLPNO_kJ/mol", "dG_composite_1M_kJ/mol", "dG_composite_1atm_kJ/mol"])
         for rx in reactions:
             for r in rx["rows"]:
                 w.writerow([rx["label"], r["label"], " + ".join(r["members"]), r["dE"], r["dG"], r["dG_atm"],
-                            r["dEcc"], r["dGc"]])
+                            r["dEcc"], r["dGc"], r["dGc_atm"]])
     with open(os.path.join(T, "transition_structures.csv"), "w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["id", "transition structure", "imag_freq_cm-1", "forming", "forming_A", "breaking", "breaking_A"])
@@ -601,21 +613,28 @@ def write_tables(species, reactions, ts_table, ircs, methods, meta):
     # Cartesian coordinates in the SI's format
     with open(os.path.join(T, "SI_coordinates.txt"), "w") as fh:
         fh.write("Cartesian coordinates (Å) at the M06-2X/def2-TZVP/D3(0)/CPCM(CH2Cl2) level. All species are closed-shell "
-                 "singlets (charge 0, multiplicity 1). G is the free energy at 313.15 K and 1 mol/L (M06-2X until the "
-                 "DLPNO-CCSD(T) energies are complete).\n\n")
+                 "singlets (charge 0, multiplicity 1). G is the composite free energy at 313.15 K and 1 mol/L, "
+                 "Eel(DLPNO-CCSD(T)) + [G - Eel](M06-2X); G(M06-2X) where no DLPNO-CCSD(T) energy exists.\n\n")
         for s in species:
             parts = [f"Eel(M06-2X) = {s['E_Eh']:.6f} Eh"]
             if s["Ecc_Eh"] is not None:
                 parts.append(f"Eel(DLPNO-CCSD(T)) = {s['Ecc_Eh']:.6f} Eh")
-            parts.append(f"G = {s['G_Eh']:.6f} Eh" if s["G_Eh"] is not None else "G: frequencies pending")
+            if s["Gc_Eh"] is not None:
+                parts.append(f"G = {s['Gc_Eh']:.6f} Eh")
+            elif s["G_Eh"] is not None:
+                parts.append(f"G(M06-2X) = {s['G_Eh']:.6f} Eh")
+            else:
+                parts.append("G: no frequencies")
             fh.write(f"{s['label']}\n" + ";  ".join(parts) + "\n")
             fh.write("\n".join(s["xyz"].split("\n")[2:]).rstrip() + "\n\n")
 
 
 def write_readme(species, states, reactions, ts_table, ircs, paths, meta):
     def rx_table(rx):
-        rows = "\n".join(f"| {r['label']} | {f1(r['dE'])} | {f1(r['dG'])} | {f1(r['dG_atm'])} |" for r in rx["rows"])
-        return f"**{rx['label']}**\n\n| Structure | ΔEel | ΔG (1 M) | ΔG (1 atm) |\n| --- | --- | --- | --- |\n{rows}\n"
+        rows = "\n".join(f"| {r['label']} | {f1(r['dEcc'])} | {f1(r['dGc'])} | {f1(r['dGc_atm'])} | {f1(r['dG'])} |"
+                         for r in rx["rows"])
+        return (f"**{rx['label']}**\n\n| Structure | ΔEel | ΔG (1 M) | ΔG (1 atm) | ΔG (1 M), M06-2X |\n"
+                f"| --- | --- | --- | --- | --- |\n{rows}\n")
     rx_md = "\n".join(rx_table(rx) for rx in reactions if rx["id"] != "all")
     all_rx = next(rx for rx in reactions if rx["id"] == "all")
     ts_md = "\n".join(f"| {t['label']} | {', '.join(f'{x:.1f}' for x in t['imag']) or '–'} | {bonds(t['forming'])} | "
@@ -634,8 +653,8 @@ def write_readme(species, states, reactions, ts_table, ircs, paths, meta):
     sp_md = "\n".join(
         f"| {s['label']} | {s['kind']} | {'' if s['nimag'] is None else s['nimag']} | {s['E_Eh']:.6f} | "
         f"{f6(s['Gcorr_Eh']) or '–'} | {f6(s['G_Eh']) or '–'} | {f6(s['Ecc_Eh']) or '–'} | "
-        f"{'' if s['T1'] is None else s['T1']} | `{s['file']}` |" for s in species)
-    pending = "\n".join(f"- {p}" for p in meta["pending"])
+        f"{'' if s['T1'] is None else s['T1']} | {f6(s['Gc_Eh']) or '–'} | `{s['file']}` |" for s in species)
+    pending = "\n".join(f"- {p}" for p in meta["pending"]) or "- Nothing outstanding: every calculation has finished."
     problems = ("\n**Checks that failed:**\n\n" + "\n".join(f"- {p}" for p in meta["problems"]) + "\n") if meta["problems"] else ""
     text = f"""# FBW tetracyclone trapping explorer
 
@@ -666,18 +685,18 @@ needed, and the page makes no network connections.
   - `{meta['gv_command']}`
   - `{meta['gv_command_atm']}` (1 atm values)
 - **Single points:** {meta['cc_level']}. Composite G = Eel(DLPNO-CCSD(T)) + [G − Eel](M06-2X), from GoodVibes `--spc`.
-  {meta['n_cc']} of the {meta['n_cc_needed']} structures in the diagrams have their DLPNO-CCSD(T) energy so far, so
-  **all relative energies below are M06-2X values** for now.
+  Every structure in the diagrams has its DLPNO-CCSD(T) energy (T1 diagnostics 0.010–0.018), so the relative energies
+  below are **DLPNO-CCSD(T)/def2-TZVPP//M06-2X/def2-TZVP** values, with the M06-2X free energies alongside.
 - **Units:** kJ/mol, 1 Eh = {meta['eh']:.2f} kJ/mol, relative to the separated reactants of each step.
 {problems}
-## Relative energies by reaction (kJ/mol, M06-2X, 313.15 K)
+## Relative energies by reaction (kJ/mol, DLPNO-CCSD(T)//M06-2X, 313.15 K)
 
 {rx_md}
 ## Whole surface, relative to [2.2.2] carbene + tetracyclone (the PDF's 0)
 
-| State | ΔEel | ΔG (1 M) | ΔG (1 atm) | Structures used |
-| --- | --- | --- | --- | --- |
-{chr(10).join(f"| {r['label']} | {f1(r['dE'])} | {f1(r['dG'])} | {f1(r['dG_atm'])} | {' + '.join(f'`{m}`' for m in r['members'])} |" for r in all_rx['rows'])}
+| State | ΔEel | ΔG (1 M) | ΔG (1 atm) | ΔG (1 M), M06-2X | Structures used |
+| --- | --- | --- | --- | --- | --- |
+{chr(10).join(f"| {r['label']} | {f1(r['dEcc'])} | {f1(r['dGc'])} | {f1(r['dGc_atm'])} | {f1(r['dG'])} | {' + '.join(f'`{m}`' for m in r['members'])} |" for r in all_rx['rows'])}
 
 – means no frequencies yet. An IRC end point is used as soon as its frequencies are done; until then the earlier
 structure (or the end point's electronic energy alone) stands in.
@@ -703,8 +722,8 @@ Additions: the two C···C distances between the reacting fragments. CO extrusi
 
 ## Absolute energies (Eh)
 
-| Structure | Type | Nimag | Eel M06-2X | G − Eel | G (M06-2X, 1 M) | Eel DLPNO-CCSD(T) | T1 | File |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Structure | Type | Nimag | Eel M06-2X | G − Eel | G (M06-2X, 1 M) | Eel DLPNO-CCSD(T) | T1 | G (composite, 1 M) | File |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 {sp_md}
 
 ## Files

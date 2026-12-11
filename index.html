@@ -13,7 +13,7 @@
 <header>
   <div class="title">
     <h1>[2.2.2] carbene + tetracyclone: FBW rearrangement and trapping</h1>
-    <p class="sub">Section B of the 6→7 system: M06-2X/def2-TZVP D3(0), CPCM(CH₂Cl₂); free energies from GoodVibes at 313.15 K, 1 mol/L. Click any energy level, table row or path to see the structure in 3D.</p>
+    <p class="sub">Section B of the 6→7 system: DLPNO-CCSD(T)/def2-TZVPP//M06-2X/def2-TZVP D3(0), CPCM(CH₂Cl₂); free energies from GoodVibes at 313.15 K, 1 mol/L. Click any energy level, table row or path to see the structure in 3D.</p>
   </div>
   <nav id="tabs" class="seg" role="tablist">
     <button role="tab" data-tab="routes" class="on" aria-selected="true">Routes</button>
@@ -32,8 +32,10 @@
         <div class="bar">
           <span id="routetitle" class="cardtitle"></span>
           <span class="seg small" id="emode">
-            <button data-mode="G" class="on" aria-pressed="true">G (1 M)</button>
-            <button data-mode="E" aria-pressed="false">Electronic E</button>
+            <button data-mode="Gc" class="on" aria-pressed="true">G, DLPNO-CCSD(T)</button>
+            <button data-mode="G" aria-pressed="false">G, M06-2X</button>
+            <button data-mode="Ecc" aria-pressed="false">Eel, DLPNO-CCSD(T)</button>
+            <button data-mode="E" aria-pressed="false">Eel, M06-2X</button>
           </span>
         </div>
         <p id="routedesc" class="desc"></p>

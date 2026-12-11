@@ -1,8 +1,17 @@
 {
  "calculations": {
   "CO": {
+   "cc": {
+    "collected": "2026-12-12",
+    "file": "dlpno.out.gz",
+    "normal": true,
+    "note": "",
+    "sha256": "a4daf185e25891f483502b327b4cd0fe97233b9f31b1bfd0b882240e739d380d",
+    "source": "DLPNO_Section/Step1_DLPNO/carbon-monoxide/output.out",
+    "state": "terminated normally"
+   },
    "dft": {
-    "collected": "2026-11-18",
+    "collected": "2026-12-12",
     "file": "output.out.gz",
     "normal": true,
     "note": "",
@@ -14,7 +23,7 @@
   },
   "SSE": {
    "dft": {
-    "collected": "2026-11-18",
+    "collected": "2026-12-12",
     "file": "output.out.gz",
     "normal": true,
     "note": "",
@@ -26,7 +35,7 @@
   },
   "SSZ": {
    "dft": {
-    "collected": "2026-11-18",
+    "collected": "2026-12-12",
     "file": "output.out.gz",
     "normal": true,
     "note": "",
@@ -37,8 +46,17 @@
    "id": "SSZ"
   },
   "TS_CO": {
+   "cc": {
+    "collected": "2026-12-12",
+    "file": "dlpno.out.gz",
+    "normal": true,
+    "note": "",
+    "sha256": "f6d00bc079b8af3750b847cb72e40708a5c1c637a4e6a7bf4e97faf20b1077cf",
+    "source": "DLPNO_Section/Step1_DLPNO/67-alkyne-tetracyclone-decarbonylation-TS/output.out",
+    "state": "terminated normally"
+   },
    "dft": {
-    "collected": "2026-11-18",
+    "collected": "2026-12-12",
     "file": "output.out.gz",
     "normal": true,
     "note": "",
@@ -49,8 +67,17 @@
    "id": "TS_CO"
   },
   "TS_DA": {
+   "cc": {
+    "collected": "2026-12-12",
+    "file": "dlpno.out.gz",
+    "normal": true,
+    "note": "",
+    "sha256": "6b3e6f1493c99680650e4a6c28fa702b268f4995a0d24e7cb8d1ed41a13bcc37",
+    "source": "DLPNO_Section/Step1_DLPNO/67-alkyne-tetracyclone-trap-TS/output.out",
+    "state": "terminated normally"
+   },
    "dft": {
-    "collected": "2026-11-18",
+    "collected": "2026-12-12",
     "file": "output.out.gz",
     "normal": true,
     "note": "",
@@ -62,7 +89,7 @@
   },
   "TS_DA_a1": {
    "dft": {
-    "collected": "2026-11-18",
+    "collected": "2026-12-12",
     "file": "output.out.gz",
     "normal": true,
     "note": "",
@@ -74,7 +101,7 @@
   },
   "TS_FBW": {
    "cc": {
-    "collected": "2026-11-18",
+    "collected": "2026-12-12",
     "file": "dlpno.out.gz",
     "normal": true,
     "note": "",
@@ -83,7 +110,7 @@
     "state": "terminated normally"
    },
    "dft": {
-    "collected": "2026-11-18",
+    "collected": "2026-12-12",
     "file": "output.out.gz",
     "normal": true,
     "note": "",
@@ -94,8 +121,17 @@
    "id": "TS_FBW"
   },
   "TS_SSE": {
+   "cc": {
+    "collected": "2026-12-12",
+    "file": "dlpno.out.gz",
+    "normal": true,
+    "note": "",
+    "sha256": "a243d7c7e77b23d52e003c3659e212f5994c80e2623272c7e65a92c61e242b4b",
+    "source": "DLPNO_Section/Step1_DLPNO/67-carbene-tetracyclone-SSE-trap-TSb/output.out",
+    "state": "terminated normally"
+   },
    "dft": {
-    "collected": "2026-11-18",
+    "collected": "2026-12-12",
     "file": "output.out.gz",
     "normal": true,
     "note": "",
@@ -106,8 +142,17 @@
    "id": "TS_SSE"
   },
   "TS_SSZ": {
+   "cc": {
+    "collected": "2026-12-12",
+    "file": "dlpno.out.gz",
+    "normal": true,
+    "note": "",
+    "sha256": "5952527a15c7b7a87d8199efe87579d0d4629a64eb05ad2a7b71c62bbf295677",
+    "source": "DLPNO_Section/Step1_DLPNO/67-carbene-tetracyclone-SSZ-trap-TSa/output.out",
+    "state": "terminated normally"
+   },
    "dft": {
-    "collected": "2026-11-18",
+    "collected": "2026-12-12",
     "file": "output.out.gz",
     "normal": true,
     "note": "",
@@ -119,7 +164,7 @@
   },
   "adduct": {
    "dft": {
-    "collected": "2026-11-18",
+    "collected": "2026-12-12",
     "file": "output.out.gz",
     "normal": true,
     "note": "",
@@ -131,7 +176,7 @@
   },
   "alkyne": {
    "cc": {
-    "collected": "2026-11-18",
+    "collected": "2026-12-12",
     "file": "dlpno.out.gz",
     "normal": true,
     "note": "",
@@ -140,7 +185,7 @@
     "state": "terminated normally"
    },
    "dft": {
-    "collected": "2026-11-18",
+    "collected": "2026-12-12",
     "file": "output.out.gz",
     "normal": true,
     "note": "",
@@ -152,7 +197,7 @@
   },
   "carbene": {
    "cc": {
-    "collected": "2026-11-18",
+    "collected": "2026-12-12",
     "file": "dlpno.out.gz",
     "normal": true,
     "note": "",
@@ -161,7 +206,7 @@
     "state": "terminated normally"
    },
    "dft": {
-    "collected": "2026-11-18",
+    "collected": "2026-12-12",
     "file": "output.out.gz",
     "normal": true,
     "note": "",
@@ -173,7 +218,7 @@
   },
   "complex_E": {
    "dft": {
-    "collected": "2026-11-18",
+    "collected": "2026-12-12",
     "file": "output.out.gz",
     "normal": true,
     "note": "",
@@ -185,7 +230,7 @@
   },
   "complex_Z": {
    "dft": {
-    "collected": "2026-11-18",
+    "collected": "2026-12-12",
     "file": "output.out.gz",
     "normal": true,
     "note": "",
@@ -197,7 +242,7 @@
   },
   "complex_alkyne": {
    "dft": {
-    "collected": "2026-11-18",
+    "collected": "2026-12-12",
     "file": "output.out.gz",
     "normal": false,
     "note": "",
@@ -209,7 +254,7 @@
   },
   "complex_prodCO": {
    "dft": {
-    "collected": "2026-11-18",
+    "collected": "2026-12-12",
     "file": "output.out.gz",
     "normal": false,
     "note": "",
@@ -219,33 +264,102 @@
    },
    "id": "complex_prodCO"
   },
-  "ep_DA_B": {
-   "dft": {
-    "collected": "2026-11-18",
-    "file": "output.out.gz",
-    "normal": false,
+  "ep_CO_B": {
+   "cc": {
+    "collected": "2026-12-12",
+    "file": "dlpno.out.gz",
+    "normal": true,
     "note": "",
-    "sha256": "f1777bf10796cb0a1fbb92f5dcad6f84440762786e37d686e6c89f8448297d20",
+    "sha256": "17d32a154b6bc73f77afd67081cce1de81fec32910efe7dddfaaebe6bf2244ec",
+    "source": "DLPNO_Section/Step2_DLPNO_IRC_endpoints/path2c_CO-extrusion-TS_backward/output.out",
+    "state": "terminated normally"
+   },
+   "dft": {
+    "collected": "2026-12-12",
+    "file": "output.out.gz",
+    "normal": true,
+    "note": "",
+    "sha256": "1aec395908d869e59bf50ff03f86c811e6d3bde59da17b5e03c3ab0fb167bd2a",
+    "source": "IRC_Section/Step2_IRC_endpoints/path2c_CO-extrusion-TS_backward/output.out",
+    "state": "optimisation converged, frequencies done, terminated normally"
+   },
+   "id": "ep_CO_B"
+  },
+  "ep_CO_F": {
+   "cc": {
+    "collected": "2026-12-12",
+    "file": "dlpno.out.gz",
+    "normal": true,
+    "note": "",
+    "sha256": "6037eff7abc4db1e0fba8d27506dca1264fb62e301288a7bb61be1c8972d7c25",
+    "source": "DLPNO_Section/Step2_DLPNO_IRC_endpoints/path2c_CO-extrusion-TS_forward/output.out",
+    "state": "terminated normally"
+   },
+   "dft": {
+    "collected": "2026-12-12",
+    "file": "output.out.gz",
+    "normal": true,
+    "note": "",
+    "sha256": "811e0200bcb63ae2a39875201bfb62cbbb6e0410b10cdc6c1452e6f53858279b",
+    "source": "IRC_Section/Step2_IRC_endpoints/path2c_CO-extrusion-TS_forward/output.out",
+    "state": "optimisation converged, frequencies done, terminated normally"
+   },
+   "id": "ep_CO_F"
+  },
+  "ep_DA_B": {
+   "cc": {
+    "collected": "2026-12-12",
+    "file": "dlpno.out.gz",
+    "normal": true,
+    "note": "",
+    "sha256": "d75f50e84af3993e81f14e2bef2ccb4fabaa875227cac848bfd7007061fb565f",
+    "source": "DLPNO_Section/Step2_DLPNO_IRC_endpoints/path2b_DielsAlder-TS_backward/output.out",
+    "state": "terminated normally"
+   },
+   "dft": {
+    "collected": "2026-12-12",
+    "file": "output.out.gz",
+    "normal": true,
+    "note": "",
+    "sha256": "0abfd9383aaedbe5f7fb2282f80e190eb7dfbcdda1a4a4da113695a188b8784a",
     "source": "IRC_Section/Step2_IRC_endpoints/path2b_DielsAlder-TS_backward/output.out",
-    "state": "optimisation converged, frequencies not done yet, still running or stopped"
+    "state": "optimisation converged, frequencies done, terminated normally"
    },
    "id": "ep_DA_B"
   },
   "ep_DA_F": {
-   "dft": {
-    "collected": "2026-11-18",
-    "file": "output.out.gz",
-    "normal": false,
+   "cc": {
+    "collected": "2026-12-12",
+    "file": "dlpno.out.gz",
+    "normal": true,
     "note": "",
-    "sha256": "04e01fdc236c68d44d423500620250852a94e446bb1dcba1859be2a2fc50d737",
+    "sha256": "9ee502a6c0cb7b46b203546ed4e2e8aab939a3b4c1c1af485346a835e8f017b2",
+    "source": "DLPNO_Section/Step2_DLPNO_IRC_endpoints/path2b_DielsAlder-TS_forward/output.out",
+    "state": "terminated normally"
+   },
+   "dft": {
+    "collected": "2026-12-12",
+    "file": "output.out.gz",
+    "normal": true,
+    "note": "",
+    "sha256": "fc428d95a82db3aa01fd20f852c5ef85bf5165eac45852ff286808670df85476",
     "source": "IRC_Section/Step2_IRC_endpoints/path2b_DielsAlder-TS_forward/output.out",
-    "state": "optimisation converged, frequencies not done yet, still running or stopped"
+    "state": "optimisation converged, frequencies done, terminated normally"
    },
    "id": "ep_DA_F"
   },
   "ep_FBW_B": {
+   "cc": {
+    "collected": "2026-12-12",
+    "file": "dlpno.out.gz",
+    "normal": true,
+    "note": "",
+    "sha256": "e201f003c9639feed4b3f5be5f79be2831207b400bcbc198d1ee4bb75cd329f9",
+    "source": "DLPNO_Section/Step2_DLPNO_IRC_endpoints/path2a_FBW-TS_backward/output.out",
+    "state": "terminated normally"
+   },
    "dft": {
-    "collected": "2026-11-18",
+    "collected": "2026-12-12",
     "file": "output.out.gz",
     "normal": true,
     "note": "",
@@ -256,8 +370,17 @@
    "id": "ep_FBW_B"
   },
   "ep_FBW_F": {
+   "cc": {
+    "collected": "2026-12-12",
+    "file": "dlpno.out.gz",
+    "normal": true,
+    "note": "",
+    "sha256": "5e32e41d2efdcacbec9aa31eac12d641af60e4a09c98ce445b7d406ada069b7d",
+    "source": "DLPNO_Section/Step2_DLPNO_IRC_endpoints/path2a_FBW-TS_forward/output.out",
+    "state": "terminated normally"
+   },
    "dft": {
-    "collected": "2026-11-18",
+    "collected": "2026-12-12",
     "file": "output.out.gz",
     "normal": true,
     "note": "",
@@ -268,8 +391,17 @@
    "id": "ep_FBW_F"
   },
   "ep_SSE_B": {
+   "cc": {
+    "collected": "2026-12-12",
+    "file": "dlpno.out.gz",
+    "normal": true,
+    "note": "",
+    "sha256": "fbd4653537250631491951997924a96143abd8c7c6c8cc5879699c16f6ae0643",
+    "source": "DLPNO_Section/Step2_DLPNO_IRC_endpoints/path1b_SSE-TSb_backward/output.out",
+    "state": "terminated normally"
+   },
    "dft": {
-    "collected": "2026-11-18",
+    "collected": "2026-12-12",
     "file": "output.out.gz",
     "normal": true,
     "note": "",
@@ -280,8 +412,17 @@
    "id": "ep_SSE_B"
   },
   "ep_SSE_F": {
+   "cc": {
+    "collected": "2026-12-12",
+    "file": "dlpno.out.gz",
+    "normal": true,
+    "note": "",
+    "sha256": "1d40127061d78670cbb31b9d7e145376e29b5e90599fc2572d216d4ca81de9b2",
+    "source": "DLPNO_Section/Step2_DLPNO_IRC_endpoints/path1b_SSE-TSb_forward/output.out",
+    "state": "terminated normally"
+   },
    "dft": {
-    "collected": "2026-11-18",
+    "collected": "2026-12-12",
     "file": "output.out.gz",
     "normal": true,
     "note": "",
@@ -292,8 +433,17 @@
    "id": "ep_SSE_F"
   },
   "ep_SSZ_B": {
+   "cc": {
+    "collected": "2026-12-12",
+    "file": "dlpno.out.gz",
+    "normal": true,
+    "note": "",
+    "sha256": "397d62402958c692a6a748a13a1adbe17f0643df1b6970abb5942ac43c8fd09d",
+    "source": "DLPNO_Section/Step2_DLPNO_IRC_endpoints/path1a_SSZ-TSa_backward/output.out",
+    "state": "terminated normally"
+   },
    "dft": {
-    "collected": "2026-11-18",
+    "collected": "2026-12-12",
     "file": "output.out.gz",
     "normal": true,
     "note": "",
@@ -304,20 +454,42 @@
    "id": "ep_SSZ_B"
   },
   "ep_SSZ_F": {
-   "dft": {
-    "collected": "2026-11-18",
-    "file": "output.out.gz",
-    "normal": false,
+   "cc": {
+    "collected": "2026-12-12",
+    "file": "dlpno.out.gz",
+    "normal": true,
     "note": "",
-    "sha256": "d448e0ba7b45a52530e9e553aa9c50560e66eeda431dc1bdcb7a41378a22740b",
+    "sha256": "c6bb877a52ceeb245b899fc20ca1ada14c81e9a655bb0bd3ed0abd21446d50e9",
+    "source": "DLPNO_Section/Step2_DLPNO_IRC_endpoints/path1a_SSZ-TSa_forward/output.out",
+    "state": "terminated normally"
+   },
+   "dft": {
+    "collected": "2026-12-12",
+    "file": "output.out.gz",
+    "normal": true,
+    "note": "",
+    "sha256": "93acddce2a2671b319149cc1cfa6f39ee3479bd1b6e93b816b8d91ca2c7d7d39",
     "source": "IRC_Section/Step2_IRC_endpoints/path1a_SSZ-TSa_forward/output.out",
-    "state": "optimisation converged, frequencies not done yet, still running or stopped"
+    "state": "optimisation converged, frequencies done, terminated normally"
    },
    "id": "ep_SSZ_F"
   },
+  "irc_CO": {
+   "dft": {
+    "collected": "2026-12-12",
+    "file": "output.out.gz",
+    "normal": true,
+    "note": "",
+    "sha256": "99a752d0ee35562857d7296c1f46a407a01c9638a32f955041c9105c7c19b92e",
+    "source": "IRC_Section/Step1_IRC/path2c_CO-extrusion-TS/output.out",
+    "state": "IRC converged in 2 direction(s), terminated normally"
+   },
+   "id": "irc_CO",
+   "trajectory": "trajectory.xyz"
+  },
   "irc_DA": {
    "dft": {
-    "collected": "2026-11-18",
+    "collected": "2026-12-12",
     "file": "output.out.gz",
     "normal": true,
     "note": "",
@@ -330,7 +502,7 @@
   },
   "irc_FBW": {
    "dft": {
-    "collected": "2026-11-18",
+    "collected": "2026-12-12",
     "file": "output.out.gz",
     "normal": true,
     "note": "",
@@ -343,7 +515,7 @@
   },
   "irc_SSE": {
    "dft": {
-    "collected": "2026-11-18",
+    "collected": "2026-12-12",
     "file": "output.out.gz",
     "normal": true,
     "note": "",
@@ -356,7 +528,7 @@
   },
   "irc_SSZ": {
    "dft": {
-    "collected": "2026-11-18",
+    "collected": "2026-12-12",
     "file": "output.out.gz",
     "normal": true,
     "note": "",
@@ -368,49 +540,49 @@
    "trajectory": "trajectory.xyz"
   },
   "paths/irc_a1_CO": {
-   "collected": "2026-11-18",
+   "collected": "2026-12-12",
    "frames_from": [
     "attempt1/orca6_IRC/67-alkyne-tetracyclone-decarbonylation-TS/orca_IRC_Full_trj.xyz"
    ],
    "id": "irc_a1_CO"
   },
   "paths/irc_a1_DA": {
-   "collected": "2026-11-18",
+   "collected": "2026-12-12",
    "frames_from": [
     "attempt1/orca6_IRC/67-alkyne-tetracyclone-trap-TS/orca_IRC_Full_trj.xyz"
    ],
    "id": "irc_a1_DA"
   },
   "paths/irc_a1_SSE": {
-   "collected": "2026-11-18",
+   "collected": "2026-12-12",
    "frames_from": [
     "attempt1/orca6_IRC/67-carbene-tetracyclone-SSE-trap-TSb/orca_IRC_Full_trj.xyz"
    ],
    "id": "irc_a1_SSE"
   },
   "paths/neb_FBW": {
-   "collected": "2026-11-18",
+   "collected": "2026-12-12",
    "frames_from": [
     "attempt3/Step2_NEB-TS/path2a_FBW-TS/orca_MEP_trj.xyz"
    ],
    "id": "neb_FBW"
   },
   "paths/neb_SSE": {
-   "collected": "2026-11-18",
+   "collected": "2026-12-12",
    "frames_from": [
     "attempt3/Step2_NEB-TS/path1b_SSE-TSb/orca_MEP_trj.xyz"
    ],
    "id": "neb_SSE"
   },
   "paths/neb_SSZ": {
-   "collected": "2026-11-18",
+   "collected": "2026-12-12",
    "frames_from": [
     "attempt3/Step2_NEB-TS/path1a_SSZ-TSa/orca_MEP_trj.xyz"
    ],
    "id": "neb_SSZ"
   },
   "paths/scan_CO": {
-   "collected": "2026-11-18",
+   "collected": "2026-12-12",
    "frames_from": [
     "attempt2/Step2_scan/67-alkyne-tetracyclone-decarbonylation-TS/orca.001.xyz",
     "attempt2/Step2_scan/67-alkyne-tetracyclone-decarbonylation-TS/orca.002.xyz",
@@ -431,7 +603,7 @@
    "id": "scan_CO"
   },
   "paths/scan_DA": {
-   "collected": "2026-11-18",
+   "collected": "2026-12-12",
    "frames_from": [
     "attempt2/Step2_scan/67-alkyne-tetracyclone-trap-TS/orca.001.xyz",
     "attempt2/Step2_scan/67-alkyne-tetracyclone-trap-TS/orca.002.xyz",
@@ -469,7 +641,7 @@
    "id": "scan_DA"
   },
   "paths/scan_SSE": {
-   "collected": "2026-11-18",
+   "collected": "2026-12-12",
    "frames_from": [
     "attempt2/Step2_scan/67-carbene-tetracyclone-SSE-trap-TSb/orca.001.xyz",
     "attempt2/Step2_scan/67-carbene-tetracyclone-SSE-trap-TSb/orca.002.xyz",
@@ -512,7 +684,7 @@
    "id": "scan_SSE"
   },
   "paths/scan_SSZ": {
-   "collected": "2026-11-18",
+   "collected": "2026-12-12",
    "frames_from": [
     "attempt2/Step2_scan/67-carbene-tetracyclone-SSZ-trap-TSa/orca.001.xyz",
     "attempt2/Step2_scan/67-carbene-tetracyclone-SSZ-trap-TSa/orca.002.xyz",
@@ -553,8 +725,17 @@
    "id": "scan_SSZ"
   },
   "product": {
+   "cc": {
+    "collected": "2026-12-12",
+    "file": "dlpno.out.gz",
+    "normal": true,
+    "note": "",
+    "sha256": "5be7f1cc54d528a402ea670604a0087a72b49b9e3d97a735f15d0132b078a9f1",
+    "source": "DLPNO_Section/Step1_DLPNO/67-alkyne-tetracyclone-decarbonylated/output.out",
+    "state": "terminated normally"
+   },
    "dft": {
-    "collected": "2026-11-18",
+    "collected": "2026-12-12",
     "file": "output.out.gz",
     "normal": true,
     "note": "",
@@ -566,7 +747,7 @@
   },
   "tetracyclone": {
    "cc": {
-    "collected": "2026-11-18",
+    "collected": "2026-12-12",
     "file": "dlpno.out.gz",
     "normal": true,
     "note": "",
@@ -575,7 +756,7 @@
     "state": "terminated normally"
    },
    "dft": {
-    "collected": "2026-11-18",
+    "collected": "2026-12-12",
     "file": "output.out.gz",
     "normal": true,
     "note": "",
@@ -586,6 +767,6 @@
    "id": "tetracyclone"
   }
  },
- "collected": "2026-11-18",
+ "collected": "2026-12-12",
  "root": "(project folder)"
 }
